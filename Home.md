@@ -24,6 +24,14 @@ At any give time, you can manually control the tracking behavior by dispatching 
 
 ## Development Mode
 
+In development mode (on localhost), Tracker will pause tracking activity before API initialize call to prevent unnecessary tracking. To override this behavior, you can use a back door. 
+
+In Chrome developer tools:
+
+- `window.localhostTracking.on()` - resume tracking for localhost
+- `window.localhostTracking.clear()` - pause tracking for localhost
+- `window.localhostTracking.status()` - current tracking status
+
 # 3. Actions Glossary
 
 This section describes various action types used by the tracker API to communicate with your app and internally.
