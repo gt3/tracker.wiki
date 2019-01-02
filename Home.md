@@ -20,7 +20,7 @@ The way your app provides VendorAPIOptions is interesting. If you recall, the cr
 
 ### b. Dispatch PAUSE/RESUME action
 
-At any give time, you can manually control the tracking behavior by dispatching `PAUSE_ANALYTICS_TRACKING` and `RESUME_ANALYTICS_TRACKING` actions. Use respective actions creators: `pauseTracking` and `resumeTracking`.
+At any give time, you can manually control the tracking behavior by dispatching `PAUSE_TRACKING` and `RESUME_TRACKING` actions. Use respective actions creators: `pauseTracking` and `resumeTracking`.
 
 ## Development Mode
 
@@ -34,8 +34,40 @@ In Chrome developer tools:
 
 # 3. Actions Glossary
 
-This section describes various action types used by the tracker API to communicate with your app and internally.
+This section describes various action types used by the tracker API to communicate with your app and internally. It is important to note that each action is prefixed with: `[Core.Tracker]`.
 
-# 4. FAQ
+## `LOAD`
 
-- How
+## `INIT`
+
+## `TRACK`
+
+## `TRACK_WITH_STATE`
+
+## `PAUSE_TRACKING`
+
+## `RESUME_TRACKING`
+
+---
+
+## Internal Actions (generally originating from the middleware)
+
+## `DISPATCH_PENDING_ACTIONS`
+
+## `LOAD_DONE`
+
+## `INIT_DONE`
+
+## `INIT_ERR`
+
+## `TRACK_DONE`
+
+## `TRACK_ERR`
+
+## `SET_PENDING_ACTION`
+
+## `BUFFERED_ACTIONS`
+
+# 4. FAQ (tbd)
+
+- How to's
