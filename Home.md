@@ -20,7 +20,7 @@ The way your app provides VendorAPIOptions is interesting. If you recall, the cr
 
 ### b. Dispatch PAUSE/RESUME action
 
-At any give time, you can manually control the tracking behavior by dispatching `PAUSE_ANALYTICS_TRACKING` and `RESUME_ANALYTICS_TRACKING` actions.
+At any give time, you can manually control the tracking behavior by dispatching `PAUSE_ANALYTICS_TRACKING` and `RESUME_ANALYTICS_TRACKING` actions. Use respective actions creators: `pauseTracking` and `resumeTracking`.
 
 ## Development Mode
 
