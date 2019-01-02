@@ -4,7 +4,7 @@ Here are few resources to familiarize yourself with the tracker API:
 
 Please refer to the quick start guide on the [readme](https://github.com/gt3/tracker). More content coming soon...
 
-# 2. Controlling Tracking Behavior
+# 2. Control Tracking Behavior
 
 This section describes the default tracking behavior and how to override it.
 
@@ -68,6 +68,5 @@ This section describes various action types used by the tracker API to communica
 
 ## `BUFFERED_ACTIONS`
 
-# 4. FAQ (tbd)
+# 4. Vendor SDK Integration (tbd)
 
-- How to's
