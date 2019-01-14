@@ -34,39 +34,44 @@ In Chrome developer tools:
 
 # 3. Actions Glossary
 
-This section describes various action types used by the tracker API to communicate with your app and internally. It is important to note that each action is prefixed with: `[Core.Tracker]`.
+This section describes various action types used by the tracker API to communicate with your app and internally. It is important to note that each action is prefixed with "[vendorKey]". For Amplitude, for instance, tracking action types begin with "[amplitude]".
 
-## `LOAD`
+Actions are grouped by when they occur (page lifecycle) and their use.
 
-## `INIT`
+### a. Setup Actions
 
-## `TRACK`
+These actions are used to fetch and initialize the Vendor SDK on the web page. Typically you won't need to use any of these actions as they are invoked automatically on page load.
 
-## `TRACK_WITH_STATE`
+To disable `LOAD_ANALYTICS` and `INIT_ANALYTICS` from triggering automatically, set  `preventAutoLoadInit: true` in `MiddlewareSettings`.
 
-## `PAUSE_TRACKING`
+| Action Type | Trigger | Purpose |
+|-------------|---------|---------|
+| `LOAD_ANALYTICS` | On page load | Load Vendor SDK |
+| `INIT_ANALYTICS` | On SDK load | Initialize Vendor SDK |
 
-## `RESUME_TRACKING`
+Actions `LOAD_ANALYTICS_DONE`, `INIT_ANALYTICS_DONE`, and `INIT_ANALYTICS_ERR` represent outcomes of processing these two actions: `LOAD_ANALYTICS`, `INIT_ANALYTICS`.
 
----
 
-## Internal Actions (generally originating from the middleware)
+### b. Tracking Actions
 
-## `DISPATCH_PENDING_ACTIONS`
+These are the actions you'll be working with the most. Use these actions to report tracking activity in your app. If the action is invoked prior to SDK initialize, the requested action will be automatically queued by the `SET_PENDING_ANALYTICS_ACTION` action and later processed via `DISPATCH_PENDING_ANALYTICS_ACTIONS` on `INIT_ANALYTICS_DONE`.
 
-## `LOAD_DONE`
+| Action Type | Purpose |
+|-------------|---------|
+| `TRACK_ANALYTICS` | Track user and event properties. |
+| `TRACK_ANALYTICS_WITH_STATE` | Track user and event properties from state. |
 
-## `INIT_DONE`
+Actions `TRACK_ANALYTICS_DONE`, `TRACK_ANALYTICS_ERR` represent outcomes of processing the `TRACK_ANALYTICS` action.
 
-## `INIT_ERR`
+### c. Tracking Controlling Actions
 
-## `TRACK_DONE`
+Use these actions to override default tracking behavior. On `localhost`, `PAUSE_ANALYTICS_TRACKING` is automatically triggered to prevent automatic logging of unnecessary events during code development. To turn on tracking on `localhost`, call `window.localhostTracking.on()` in your developer console. This will trigger the `RESUME_ANALYTICS_TRACKING` action.
 
-## `TRACK_ERR`
+Use `TERMINATE_ANALYTICS_USER_SESSION` to stop tracking activity for the current user.
 
-## `SET_PENDING_ACTION`
-
-## `BUFFERED_ACTIONS`
-
-# 4. Vendor SDK Integration (tbd)
+| Action Type | Trigger | Purpose |
+|-------------|---------|---------|
+| `PAUSE_ANALYTICS_TRACKING` | On SDK initialize<br/>`window.localhostTracking.clear()` | Turn off tracking for localhost |
+| `RESUME_ANALYTICS_TRACKING` | `window.localhostTracking.on()` | Turn on tracking for localhost |
+| `TERMINATE_ANALYTICS_USER_SESSION` | | Sign out current user, generate new tracking session |
 
