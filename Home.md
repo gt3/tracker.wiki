@@ -71,7 +71,7 @@ Use `TERMINATE_ANALYTICS_USER_SESSION` to stop tracking activity for the current
 
 | Action Type | Trigger | Purpose |
 |-------------|---------|---------|
-| `PAUSE_ANALYTICS_TRACKING` | On SDK initialize<br/>`window.localhostTracking.clear()` | Turn off tracking for localhost |
-| `RESUME_ANALYTICS_TRACKING` | `window.localhostTracking.on()` | Turn on tracking for localhost |
+| `PAUSE_ANALYTICS_TRACKING` | On SDK initialize | Turn off tracking for localhost<br/>`window.localhostTracking.clear()` |
+| `RESUME_ANALYTICS_TRACKING` | | Turn on tracking for localhost<br/>`window.localhostTracking.on()` |
 | `TERMINATE_ANALYTICS_USER_SESSION` | | Sign out current user, generate new tracking session |
 
