@@ -1,6 +1,14 @@
 Here are few resources to familiarize yourself with the tracker API:
 
-# 1. Configuration
+# 1. Prerequisites 
+
+While this library does not have a dependency on Redux, it is most suited for apps that use it. The benefits of [unidirectional data flow](http://facebook.github.io/flux/docs/in-depth-overview.html#content) and [action-oriented design](https://en.wikipedia.org/wiki/Command%E2%80%93query_separation) should not be overlooked for asynchronous JavaScript apps.
+
+If you haven't used [Redux](https://github.com/reduxjs/redux), you may want to read this [5-minute overview](https://medium.com/@nicotsou/tltr-redux-e4fc30f87e4a) first to understand the problem it solves and its core components.
+
+Code for this library is written in [TypeScript](https://www.typescriptlang.org/play/index.html) for static checking.
+
+# 2. Configuration
 
 ### `MiddlewareSettings`
 
@@ -49,7 +57,7 @@ type AmplitudeAPIOptions = VendorAPIOptions & {
 };
 ```
 
-# 2. Control Tracking Behavior
+# 3. Control Tracking Behavior
 
 This section describes the default tracking behavior and how to override it.
 
@@ -77,7 +85,7 @@ In Chrome developer tools:
 - `window.localhostTracking.clear()` - pause tracking for localhost
 - `window.localhostTracking.status()` - current tracking status
 
-# 3. Actions Glossary
+# 4. Actions Glossary
 
 This section describes various action types used by the tracker API to communicate with your app and internally. It is important to note that each action is prefixed with "[vendorKey]". For Amplitude, for instance, tracking action types begin with "[amplitude]".
 
