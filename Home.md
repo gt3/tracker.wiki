@@ -1,8 +1,53 @@
 Here are few resources to familiarize yourself with the tracker API:
 
-# 1. Tracker Middleware API
+# 1. Configuration
 
-Please refer to the quick start guide on the [readme](https://github.com/gt3/tracker). More content coming soon...
+### `MiddlewareSettings`
+
+Provides options to control the Middleware's runtime behavior.
+
+```typescript
+type MiddlewareSettings= {
+
+  // current environment: "development" | "production"
+  env: Env;
+  
+  // controls auto loading and initialization of vendor sdk
+  preventAutoLoadInit?: boolean;
+  
+  // allow, restrict or filter flow of actions out the middleware
+  relayActions?: boolean | Partial<Record<ActionTypeKeys, boolean>>;
+};
+```
+
+Set `preventAutoLoadInit: true` if vendor SDK will be initialized manually on the page. For the case when vendor SDK is available on the page and `preventAutoLoadInit` is false (or not provided), the middleware will skip to initialization so the SDK does not get included twice.
+
+`relayActions` is an optimization to the default middleware behavior where only certain actions are allowed to flow. The option allows you to restrict all `relayActions: false` or restrict none `relayActions: true`. Alternatively you can provide an object to override the default filtering. For example, the setting `relayActions: { LOAD_ANALYTICS: true, TRACK_ANALYTICS: false }`, makes `LOAD_ANALYTICS` flow through and hit the reducers layer while `TRACK_ANALYTICS` will not.
+
+### `VendorAPIOptions`
+
+These options are passed on to the Vendor API during initialization. The only required option is the `apiKey`.
+
+```typescript
+type VendorAPIOptions = {
+  // public api key to use for SDK initialization
+  apiKey: string;
+};
+```
+
+Note that `VendorAPIOptions` is a base type, which can be extended by the Vendor's implementation. This allows multiple Vendors to accept their version of options while providing type checking during development. Checkout Amplitude's API options as an example.
+
+```typescript
+type AmplitudeAPIOptions = VendorAPIOptions & {
+  deviceId?: string;
+  logLevel?: 'DISABLE' | 'ERROR' | 'WARN' | 'INFO';
+  optOut?: boolean;
+  platform?: string;
+  trackingOptions?: Partial<TrackingOptions>;
+  saveEvents?: boolean;
+  sessionTimeout?: number;
+};
+```
 
 # 2. Control Tracking Behavior
 
