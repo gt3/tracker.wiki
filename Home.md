@@ -1,8 +1,8 @@
-Here are few resources to familiarize yourself with the tracker API:
+Familiarize yourself with the tracker API.
 
 # 1. Prerequisites 
 
-While this library does not have a dependency on Redux, it is most suited for apps that use it. The benefits of [unidirectional data flow](http://facebook.github.io/flux/docs/in-depth-overview.html#content) and [action-oriented design](https://en.wikipedia.org/wiki/Command%E2%80%93query_separation) should not be overlooked for asynchronous JavaScript apps.
+While this library does not have a dependency on Redux, it is most suited for apps that use it. The benefits of [unidirectional data flow](http://facebook.github.io/flux/docs/in-depth-overview.html#content) and [action-oriented design](https://en.wikipedia.org/wiki/Command%E2%80%93query_separation) should not be overlooked for interactive web apps.
 
 If you haven't used [Redux](https://github.com/reduxjs/redux), you may want to read this [5-minute overview](https://medium.com/@nicotsou/tltr-redux-e4fc30f87e4a) first to understand the problem it solves and its core components.
 
@@ -20,9 +20,12 @@ type MiddlewareSettings= {
   // current environment: "development" | "production"
   env: Env;
   
-  // controls auto loading and initialization of vendor sdk
+  // prevents auto loading and initialization of vendor sdk
   preventAutoLoadInit?: boolean;
-  
+
+  // prevents auto anonymizing of userData.userId for tracking actions
+  preventUserIdAnonymization?: boolean;
+
   // allow, restrict or filter flow of actions out the middleware
   relayActions?: boolean | Partial<Record<ActionTypeKeys, boolean>>;
 };
@@ -114,7 +117,7 @@ These are the actions you'll be working with the most. Use these actions to repo
 | `TRACK_ANALYTICS` | Track user and event properties. |
 | `TRACK_ANALYTICS_WITH_STATE` | Track user and event properties from state. |
 
-Actions `TRACK_ANALYTICS_DONE`, `TRACK_ANALYTICS_ERR` represent outcomes of processing the `TRACK_ANALYTICS` action.
+Actions `TRACK_ANALYTICS_DONE`, `TRACK_ANALYTICS_ERR` represent outcomes of processing the `TRACK_ANALYTICS` action. These notification actions reference the original tracking action through the `meta` property.
 
 ### c. Tracking Controlling Actions
 
