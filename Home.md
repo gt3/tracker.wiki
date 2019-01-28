@@ -33,7 +33,7 @@ type MiddlewareSettings= {
 
 Set `preventAutoLoadInit: true` if vendor SDK will be initialized manually on the page. For the case when vendor SDK is available on the page and `preventAutoLoadInit` is false (or not provided), the middleware will skip to initialization so the SDK does not get included twice.
 
-Pass an array of keys to `anonymizeUserData: ['userId']` to anonymize values in `userData`. If this option is not provided, value of the `userId` property will be anonymized by default.
+Pass an array of keys to `anonymizeUserData: ['userId']` to anonymize values in `userData`. If this option is not provided, value of the `userId` property will be anonymized by default. To override this behavior, pass an empty array.
 
 `relayActions` is an optimization to the default middleware behavior where only certain actions are allowed to flow. The option allows you to restrict all `relayActions: false` or restrict none `relayActions: true`. Alternatively you can provide an object to override the default filtering. For example, the setting `relayActions: { LOAD: true, TRACK: false }`, makes `LOAD` flow through and hit the reducers layer while `TRACK` will be swallowed by the middleware.
 
