@@ -119,7 +119,7 @@ These are the actions you'll be working with the most. Use these actions to repo
 | `TRACK` | Track user and event properties. |
 | `TRACK_WITH_STATE` | Track user and event properties from state. |
 
-Actions `TRACK_DONE`, `TRACK_ERR` represent outcomes of processing the `TRACK` action. These notification actions reference the original tracking action through the `meta` property. `TRACK_DONE` will have an additional property: `anonymizedUserId: boolean` indicating if the userId was hashed.
+Actions `TRACK_DONE`, `TRACK_ERR` represent outcomes of processing the `TRACK` action. These notification actions reference the original tracking action through the `meta` property. `TRACK_DONE` will have an additional property: `anonymizedUserData: true` implying that value(s) in `userData` was hashed. To control the anonymization behavior, see `anonymizeUserData` in `MiddlewareSettings`.
 
 ### c. Tracking Controlling Actions
 
